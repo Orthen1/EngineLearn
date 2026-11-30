@@ -3,12 +3,3 @@
 //
 
 #include "../../header/resourceManagement/resourceManger.h"
-
-namespace resourceManager
-{
-    void loadTextures(std::string path)
-    {
-
-    }
-
-}

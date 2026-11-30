@@ -7,15 +7,22 @@
 
 #include <GLFW/glfw3.h>
 namespace Renderer{
-    class Renderer
+class Renderer
     {
     public:
-       Renderer(){};
-        int InitRenderer();
-        void Render();
-        void Close();
+       virtual int InitRenderer() = 0;
+        virtual void Render() = 0;
+        virtual void Close() = 0;
     private:
     };
+
+class OpenGLRenderer : public Renderer {
+    public:
+    OpenGLRenderer(){} ;
+    virtual int InitRenderer() override;
+    virtual void Render() override;
+    virtual void Close() override;
+};
 };
 
 

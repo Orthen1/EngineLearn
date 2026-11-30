@@ -8,7 +8,7 @@
 
 namespace resourceManager
 {
-    void loadTextures(std::string path);
+void Init();
 
 }
 

@@ -4,15 +4,10 @@
 
 #include "../../header/render/Framebuffer.h"
 
-
 namespace Renderer {
-    Framebuffer::Framebuffer(float width,float height)
-    {
-        glGenFramebuffers(1,&fbo);
-        glBindFramebuffer(GL_FRAMEBUFFER, fbo);
-
-
-    }
-
+Framebuffer::Framebuffer(float width, float height) {
+    glGenFramebuffers(1, &fbo);
+    glBindFramebuffer(GL_FRAMEBUFFER, fbo);
 }
 
+}  // namespace Renderer

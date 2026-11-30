@@ -6,14 +6,14 @@
 #ifndef ENGINE_APP_H
 #define ENGINE_APP_H
 
-#include "../Platform/Linux.h"
+#include "../Platform/Platform.h"
 #include "../render/Renderer.h"
 
 class App
 {
     public:
-    renderer::Renderer* renderer;
-    platform::Platform* platform;
+    Renderer::OpenGLRenderer* renderer;
+    Platform::Linux* platform;
 };
 
 

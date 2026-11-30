@@ -5,16 +5,15 @@
 #include "../../header/resourceManagement/Mesh.h"
 
 namespace Resource {
-Mesh::Mesh(std::vector<Vertex> vertices, std::vector<Texture> textures, std::vector<unsigned int> indices) {
-
+Mesh::Mesh(
+    std::vector<Vertex> vertices, std::vector<Texture> textures, std::vector<unsigned int> indices
+) {
     this->vertices = vertices;
     this->indices = indices;
     this->textures = textures;
 
     setUpMesh();
-
 }
-
 
 void Mesh::setUpMesh() {
     glGenVertexArrays(1, &VAO);
@@ -27,22 +26,27 @@ void Mesh::setUpMesh() {
     glBufferData(GL_ARRAY_BUFFER, vertices.size() * sizeof(Vertex), &vertices[0], GL_STATIC_DRAW);
 
     glBindBuffer(GL_ELEMENT_ARRAY_BUFFER, EBO);
-    glBufferData(GL_ELEMENT_ARRAY_BUFFER, indices.size() * sizeof(unsigned int),&indices[0],GL_STATIC_DRAW);
+    glBufferData(
+        GL_ELEMENT_ARRAY_BUFFER, indices.size() * sizeof(unsigned int), &indices[0], GL_STATIC_DRAW
+    );
 
-    //VertexPos
+    // VertexPos
 
     glEnableVertexAttribArray(0);
     glVertexAttribPointer(0, 3, GL_FLOAT, GL_FALSE, sizeof(Vertex), (void*)0);
 
-    //Vertex Normal
+    // Vertex Normal
     glEnableVertexAttribArray(1);
-    glVertexAttribPointer(1, 3, GL_FLOAT, GL_FALSE, sizeof(Vertex), (void*)offsetof(Vertex, Normal));
+    glVertexAttribPointer(
+        1, 3, GL_FLOAT, GL_FALSE, sizeof(Vertex), (void*)offsetof(Vertex, Normal)
+    );
 
     // Vertex TextCoords
 
     glEnableVertexAttribArray(2);
-    glVertexAttribPointer(2, 2, GL_FLOAT, GL_FALSE, sizeof(Vertex), (void*)offsetof(Vertex, TexCoords));
-
+    glVertexAttribPointer(
+        2, 2, GL_FLOAT, GL_FALSE, sizeof(Vertex), (void*)offsetof(Vertex, TexCoords)
+    );
 }
 
 void Mesh::Draw(Resource::Shader& shader) {
@@ -56,16 +60,15 @@ void Mesh::Draw(Resource::Shader& shader) {
         std::string name = textures[i].type;
         if (name == "texture_diffuse") {
             number = std::to_string(diffuseNr++);
-        }else if (name == "texture_specular") {
+        } else if (name == "texture_specular") {
             number = std::to_string(specularNr++);
         }
-        shader.setInt("material."+name+number, i);
+        shader.setInt("material." + name + number, i);
         glBindTexture(GL_TEXTURE_2D, textures[i].ID);
     }
 
     glBindVertexArray(VAO);
     glDrawElements(GL_TRIANGLES, indices.size(), GL_UNSIGNED_INT, 0);
     glBindVertexArray(0);
-
 }
-}
+}  // namespace Resource

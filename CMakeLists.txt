@@ -46,12 +46,11 @@ add_executable(Engine src/main.cpp
         src/resourceManagement/resourceManger.cpp
         header/resourceManagement/resourceManger.h
         src/Platform/Linux.cpp
-        header/Platform/Linux.h
-        header/Platform/Linux.h
         header/Application/App.h
         src/glad.c
         src/render/Framebuffer.cpp
         header/render/Framebuffer.h
+        header/Platform/Platform.h
 
 
 )

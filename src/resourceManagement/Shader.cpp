@@ -4,10 +4,8 @@
 
 #include "../../header/resourceManagement/Shader.h"
 
-
 namespace Resource {
-Shader::Shader(const char * vertexPath, const char * fragmentPath) {
-
+Shader::Shader(const char* vertexPath, const char* fragmentPath) {
     std::string vertexCode;
     std::string fragmentCode;
     std::ifstream vShaderFile;
@@ -25,7 +23,7 @@ Shader::Shader(const char * vertexPath, const char * fragmentPath) {
         fShaderFile.close();
         vertexCode = vShaderStream.str();
         fragmentCode = fShaderStream.str();
-    }catch (std::ifstream::failure e) {
+    } catch (std::ifstream::failure e) {
         std::cerr << "ERROR::SHADER::FILE_NOT_SUCCESFULLY_READ  " << e.what() << "\n" << std::flush;
     }
 
@@ -66,13 +64,9 @@ Shader::Shader(const char * vertexPath, const char * fragmentPath) {
 
     glDeleteShader(vertex);
     glDeleteShader(fragment);
-
-
 }
 
-void Shader::use() {
-    glUseProgram(ID);
-}
+void Shader::use() { glUseProgram(ID); }
 
 void Shader::setBool(const std::string& name, bool value) const {
     glUniform1i(glGetUniformLocation(ID, name.c_str()), (int)value);
@@ -86,13 +80,13 @@ void Shader::setFloat(const std::string& name, float value) const {
 }
 
 void Shader::setMat4(const std::string& name, glm::mat4 value) const {
-    glUniformMatrix4fv(glGetUniformLocation(ID, name.c_str()), 1, GL_FALSE,&value[0][0]);
+    glUniformMatrix4fv(glGetUniformLocation(ID, name.c_str()), 1, GL_FALSE, &value[0][0]);
 }
 
 void Shader::setVec3(const std::string& name, float x, float y, float z) const {
     glUniform3f(glGetUniformLocation(ID, name.c_str()), x, y, z);
 }
 void Shader::setVec3(const std::string& name, glm::vec3 value) const {
-    glUniform3fv(glGetUniformLocation(ID, name.c_str()), 1,&value[0]);
+    glUniform3fv(glGetUniformLocation(ID, name.c_str()), 1, &value[0]);
 }
-}
+}  // namespace Resource

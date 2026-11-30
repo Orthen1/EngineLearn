@@ -1,17 +1,15 @@
 #include <iostream>
 
-#include "Application/App.h"
-#include "../external/DearImgui/imgui.h"
 #include "../external/DearImgui/backends/imgui_impl_glfw.h"
 #include "../external/DearImgui/backends/imgui_impl_opengl3.h"
+#include "../external/DearImgui/imgui.h"
+#include "Application/App.h"
 
-int main()
-{
-
+int main() {
     // WIP adding dockign and DearImGui
     App app;
-    app.platform = new platform::Platform();
-    app.renderer = new renderer::Renderer();
+    app.platform = new Platform::Linux();
+    app.renderer = new Renderer::OpenGLRenderer();
 
     IMGUI_CHECKVERSION();
     ImGui::CreateContext();
@@ -20,16 +18,13 @@ int main()
     io.ConfigFlags |= ImGuiConfigFlags_ViewportsEnable;
     io.ConfigFlags |= ImGuiConfigFlags_NavEnableKeyboard;
 
-       app.renderer->InitRenderer();
+    app.renderer->InitRenderer();
     app.platform->Init();
 
     ImGui_ImplGlfw_InitForOpenGL(app.platform->getWindow(), true);
     ImGui_ImplOpenGL3_Init();
 
-
-
-    while (!glfwWindowShouldClose(app.platform->getWindow()))
-    {
+    while (!glfwWindowShouldClose(app.platform->getWindow())) {
         app.platform->ProcessEvents();
         app.renderer->Render();
         ImGui_ImplOpenGL3_NewFrame();
@@ -46,7 +41,6 @@ int main()
     ImGui_ImplGlfw_Shutdown();
     ImGui::DestroyContext();
     glfwTerminate();
-
 
     return 0;
 }
