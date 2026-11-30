@@ -6,7 +6,7 @@
 #define UNTITLED2_RENDERER_H
 
 #include <GLFW/glfw3.h>
-namespace renderer{
+namespace Renderer{
     class Renderer
     {
     public:

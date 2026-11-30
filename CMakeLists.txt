@@ -23,6 +23,22 @@ FetchContent_MakeAvailable(glfw)
 set(INCLUDE_DIRECTORIES ./)
 include_directories(header src External)
 find_package(assimp REQUIRED)
+set(IMGUI_DIR "${CMAKE_CURRENT_SOURCE_DIR}/external/DearImgui")
+file(GLOB DearImGui_source CONFIGURE_DEPENDS
+        "${IMGUI_DIR}/*.h"
+        "${IMGUI_DIR}/*.cpp"
+        "${IMGUI_DIR}/backends/*.h"
+        "${IMGUI_DIR}/backends/*.cpp"
+)
+
+add_library(DearImGui ${DearImGui_source}
+        src/resourceManagement/Model.cpp
+        header/resourceManagement/Model.h
+        src/resourceManagement/Mesh.cpp
+        header/resourceManagement/Mesh.h
+        src/resourceManagement/Shader.cpp
+        header/resourceManagement/Shader.h)
+
 add_executable(Engine src/main.cpp
         header/main.h
         src/render/Renderer.cpp
@@ -34,9 +50,14 @@ add_executable(Engine src/main.cpp
         header/Platform/Linux.h
         header/Application/App.h
         src/glad.c
+        src/render/Framebuffer.cpp
+        header/render/Framebuffer.h
 
 
 )
 add_compile_definitions(PLATFORM_LINUX)
+
+target_include_directories(DearImGui PUBLIC "${IMGUI_DIR}" "${IMGUI_DIR}/backends")
+target_link_libraries(Engine PRIVATE DearImGui)
 target_link_libraries(Engine PRIVATE OpenGL)
 target_link_libraries(Engine PRIVATE glfw glm::glm assimp::assimp)

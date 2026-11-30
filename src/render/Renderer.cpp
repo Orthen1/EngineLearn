@@ -7,7 +7,7 @@
 #include <iostream>
 #include <ostream>
 
-namespace renderer
+namespace Renderer
 {
 
 

@@ -9,6 +9,7 @@
 namespace resourceManager
 {
     void loadTextures(std::string path);
+
 }
 
 #endif //UNTITLED2_RESOURCEMANGER_H
