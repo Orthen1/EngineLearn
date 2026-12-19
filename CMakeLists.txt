@@ -19,6 +19,13 @@ FetchContent_Declare(
 )
 FetchContent_MakeAvailable(glfw)
 
+FetchContent_Declare(json
+        GIT_REPOSITORY https://github.com/nlohmann/json
+        GIT_TAG v3.12.0
+)
+FetchContent_MakeAvailable(json)
+
+
 
 set(INCLUDE_DIRECTORIES ./)
 include_directories(header src External)
@@ -32,12 +39,7 @@ file(GLOB DearImGui_source CONFIGURE_DEPENDS
 )
 
 add_library(DearImGui ${DearImGui_source}
-        src/resourceManagement/Model.cpp
-        header/resourceManagement/Model.h
-        src/resourceManagement/Mesh.cpp
-        header/resourceManagement/Mesh.h
-        src/resourceManagement/Shader.cpp
-        header/resourceManagement/Shader.h)
+)
 
 add_executable(Engine src/main.cpp
         header/main.h
@@ -51,12 +53,25 @@ add_executable(Engine src/main.cpp
         src/render/Framebuffer.cpp
         header/render/Framebuffer.h
         header/Platform/Platform.h
+        header/SceneManager/Entity.h
+        src/SceneManager/Entity.cpp
+        src/resourceManagement/Model.cpp
+        header/resourceManagement/Model.h
+        src/resourceManagement/Mesh.cpp
+        header/resourceManagement/Mesh.h
+        external/stb_image/stb_image.cpp
+        external/stb_image/stb_image.h
+        src/resourceManagement/Shader.cpp
+        header/resourceManagement/Shader.h
 
 
 )
+
+
 add_compile_definitions(PLATFORM_LINUX)
 
 target_include_directories(DearImGui PUBLIC "${IMGUI_DIR}" "${IMGUI_DIR}/backends")
 target_link_libraries(Engine PRIVATE DearImGui)
 target_link_libraries(Engine PRIVATE OpenGL)
 target_link_libraries(Engine PRIVATE glfw glm::glm assimp::assimp)
+target_link_libraries(Engine PRIVATE nlohmann_json::nlohmann_json)

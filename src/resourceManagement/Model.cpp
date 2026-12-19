@@ -3,13 +3,16 @@
 //
 
 #include "../../header/resourceManagement/Model.h"
+
+#include "resourceManagement/resourceManger.h"
+
 namespace Resource {
 void Model::Draw(Shader& shader) {
     for (unsigned int i = 0; i < meshes.size(); i++) {
         meshes[i].Draw(shader);
     }
 }
-
+// TODO add model to models and check if already in models
 void Model::loadModel(std::string path) {
     Assimp::Importer importer;
     const aiScene* scene = importer.ReadFile(
@@ -36,7 +39,7 @@ void Model::processNode(aiNode* node, const aiScene* scene) {
 Mesh Model::processMesh(aiMesh* mesh, const aiScene* scene) {
     std::vector<Vertex> vertices;
     std::vector<unsigned int> indices;
-    std::vector<Texture> textures;
+    std::vector<std::shared_ptr<Texture>> textures;
 
     for (unsigned int i = 0; i < mesh->mNumVertices; i++) {
         Vertex vertex;
@@ -67,10 +70,10 @@ Mesh Model::processMesh(aiMesh* mesh, const aiScene* scene) {
 
             if (mesh->mMaterialIndex >= 0) {
                 aiMaterial* material = scene->mMaterials[mesh->mMaterialIndex];
-                std::vector<Texture> diffuseMap =
+                std::vector<std::shared_ptr<Texture>> diffuseMap =
                     loadMaterialTextures(material, aiTextureType_DIFFUSE, "texture_diffuse");
                 textures.insert(textures.end(), diffuseMap.begin(), diffuseMap.end());
-                std::vector<Texture> specularMap =
+                std::vector<std::shared_ptr<Texture>> specularMap =
                     loadMaterialTextures(material, aiTextureType_SPECULAR, "texture_specular");
                 textures.insert(textures.end(), specularMap.begin(), specularMap.end());
             }
@@ -80,28 +83,29 @@ Mesh Model::processMesh(aiMesh* mesh, const aiScene* scene) {
     }
 }
 
-std::vector<Texture> Model::loadMaterialTextures(
+// TODO check if texture is already loaded and save the texture in the textures
+std::vector<std::shared_ptr<Texture>> Model::loadMaterialTextures(
     aiMaterial* mat, aiTextureType type, std::string typeName
 ) {
-    std::vector<Texture> textures;
+    std::vector<std::shared_ptr<Texture>> textures;
     for (unsigned int i = 0; i < mat->GetTextureCount(type); i++) {
         aiString str;
         mat->GetTexture(type, i, &str);
         bool skip = false;
-        for (unsigned int j = 0; j < textures_loaded.size(); j++) {
-            if (strcmp(textures_loaded[i].path.c_str(), str.C_Str()) == 0) {
-                textures.push_back(textures_loaded[i]);
+        auto texture = Resource::Textures.find(str.C_Str());
+        if (texture != Textures.end()){
+                textures.push_back(texture->second);
                 skip = true;
                 break;
             }
-        }
+
         if (!skip) {
-            Texture texture;
-            texture.ID = TextureFromFile(str.C_Str(), directory);
-            texture.type = typeName;
-            texture.path = str.C_Str();
+            std::shared_ptr<Texture> texture;
+            texture->ID = TextureFromFile(str.C_Str(), directory);
+            texture->type = typeName;
+            texture->path = str.C_Str();
             textures.push_back(texture);
-            textures_loaded.push_back(texture);
+            Textures.emplace(texture->path, texture);
         }
     }
     return textures;

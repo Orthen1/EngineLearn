@@ -5,7 +5,7 @@
 
 #ifndef UNTITLED2_MAIN_H
 #define UNTITLED2_MAIN_H
-
+#define RENDER 1
 
 
 

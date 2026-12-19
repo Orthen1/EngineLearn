@@ -10,6 +10,7 @@ int main() {
     App app;
     app.platform = new Platform::Linux();
     app.renderer = new Renderer::OpenGLRenderer();
+    app.resourceManager = new Resource::ResourceManager();
 
     IMGUI_CHECKVERSION();
     ImGui::CreateContext();
@@ -20,7 +21,8 @@ int main() {
 
     app.renderer->InitRenderer();
     app.platform->Init();
-
+    app.resourceManager->Init();
+#ifdef RENDER
     ImGui_ImplGlfw_InitForOpenGL(app.platform->getWindow(), true);
     ImGui_ImplOpenGL3_Init();
 
@@ -41,6 +43,7 @@ int main() {
     ImGui_ImplGlfw_Shutdown();
     ImGui::DestroyContext();
     glfwTerminate();
+#endif
 
     return 0;
 }

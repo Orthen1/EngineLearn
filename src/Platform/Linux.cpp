@@ -8,9 +8,12 @@
 #include <ostream>
 
 #include "GLFW/glfw3.h"
+#include "resourceManagement/resourceManger.h"
 
 namespace Platform {
-void Linux::Init() { CreateWindow(1920, 1080); }
+void Linux::Init() {
+    CreateWindow(1920, 1080);
+}
 
 void Linux::ProcessEvents() {
     glfwPollEvents();

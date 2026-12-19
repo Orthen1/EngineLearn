@@ -8,12 +8,14 @@
 
 #include "../Platform/Platform.h"
 #include "../render/Renderer.h"
+#include "resourceManagement/resourceManger.h"
 
 class App
 {
     public:
     Renderer::OpenGLRenderer* renderer;
     Platform::Linux* platform;
+    Resource::ResourceManager* resourceManager;
 };
 
 

@@ -5,8 +5,9 @@
 #ifndef ENGINE_MESH_H
 #define ENGINE_MESH_H
 
+#include <memory>
 #include <string>
-
+#include <vector>
 #include "Shader.h"
 #include "glm/glm.hpp"
 
@@ -34,10 +35,10 @@ namespace Resource
     {
 
         public:
-        std::vector<Texture> textures;
+        std::vector<std::shared_ptr<Texture>> textures;
         std::vector<Vertex> vertices;
         std::vector<unsigned int> indices;
-        Mesh(std::vector<Vertex> vertices,std::vector<Texture> textures, std::vector<unsigned int> indices);
+        Mesh(std::vector<Vertex> vertices,std::vector<std::shared_ptr<Texture>> textures, std::vector<unsigned int> indices);
         void Draw(Resource::Shader &shader);
 
 

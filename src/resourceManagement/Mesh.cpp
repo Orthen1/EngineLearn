@@ -6,7 +6,7 @@
 
 namespace Resource {
 Mesh::Mesh(
-    std::vector<Vertex> vertices, std::vector<Texture> textures, std::vector<unsigned int> indices
+    std::vector<Vertex> vertices, std::vector<std::shared_ptr<Texture>> textures, std::vector<unsigned int> indices
 ) {
     this->vertices = vertices;
     this->indices = indices;
@@ -54,17 +54,18 @@ void Mesh::Draw(Resource::Shader& shader) {
     unsigned int specularNr = 1;
 
     for (unsigned int i = 0; i < textures.size(); i++) {
+
         glActiveTexture(GL_TEXTURE0 + i);
 
         std::string number;
-        std::string name = textures[i].type;
+        std::string name = textures[i]->type;
         if (name == "texture_diffuse") {
             number = std::to_string(diffuseNr++);
         } else if (name == "texture_specular") {
             number = std::to_string(specularNr++);
         }
         shader.setInt("material." + name + number, i);
-        glBindTexture(GL_TEXTURE_2D, textures[i].ID);
+        glBindTexture(GL_TEXTURE_2D, textures[i]->ID);
     }
 
     glBindVertexArray(VAO);

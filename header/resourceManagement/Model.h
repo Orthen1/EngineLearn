@@ -21,12 +21,11 @@ unsigned int TextureFromFile(const char* path, const std::string& directory, boo
 class Model
 {
     public:
-    Model(char* path) {
+    Model(const char* path) {
         loadModel(path);
     };
     void Draw(Shader &shader);
     private:
-    std::vector<Texture> textures_loaded;
     std::vector<Mesh> meshes;
     std::string directory;
 
@@ -35,7 +34,7 @@ class Model
     void loadModel(std::string path);
     void processNode(aiNode* node, const aiScene* scene);
     Mesh processMesh(aiMesh* mesh, const aiScene* scene);
-    std::vector<Texture> loadMaterialTextures(aiMaterial* mat, aiTextureType type, std::string typeName);
+    std::vector<std::shared_ptr<Texture>> loadMaterialTextures(aiMaterial* mat, aiTextureType type, std::string typeName);
 };
 }
 
