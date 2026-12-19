@@ -66,7 +66,10 @@ add_executable(Engine src/main.cpp
 
 
 )
-
+find_program(WAYLAND_SCANNER_EXECUTABLE NAMES wayland-scanner)
+if(NOT WAYLAND_SCANNER_EXECUTABLE)
+    set(GLFW_BUILD_WAYLAND False)
+endif()
 
 add_compile_definitions(PLATFORM_LINUX)
 
