@@ -45,7 +45,6 @@ FetchContent_MakeAvailable(json)
 
 set(INCLUDE_DIRECTORIES ./)
 include_directories(header src External)
-find_package(assimp REQUIRED)
 set(IMGUI_DIR "${CMAKE_CURRENT_SOURCE_DIR}/external/DearImgui")
 file(GLOB DearImGui_source CONFIGURE_DEPENDS
         "${IMGUI_DIR}/*.h"
