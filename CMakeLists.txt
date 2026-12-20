@@ -76,8 +76,8 @@ add_executable(Engine src/main.cpp
         header/resourceManagement/Model.h
         src/resourceManagement/Mesh.cpp
         header/resourceManagement/Mesh.h
-        external/stb_image/stb_image.cpp
-        external/stb_image/stb_image.h
+        external/stb/stb.cpp
+        external/stb/stb.h
         src/resourceManagement/Shader.cpp
         header/resourceManagement/Shader.h
 

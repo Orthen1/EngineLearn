@@ -1,4 +1,4 @@
-/* stb_image - v2.30 - public domain image loader - http://nothings.org/stb
+/* stb - v2.30 - public domain image loader - http://nothings.org/stb
                                   no warranty implied; use at your own risk
 
    Do this:
@@ -10,7 +10,7 @@
    #include ...
    #include ...
    #define STB_IMAGE_IMPLEMENTATION
-   #include "stb_image.h"
+   #include "stb.h"
 
    You can #define STBI_ASSERT(x) before the #include to avoid using assert.h.
    And #define STBI_MALLOC, STBI_REALLOC, and STBI_FREE to avoid using malloc,realloc,free
@@ -190,15 +190,15 @@ RECENT REVISION HISTORY:
 //   // returns ok=1 and sets x, y, n if image is a supported format,
 //   // 0 otherwise.
 //
-// Note that stb_image pervasively uses ints in its public API for sizes,
+// Note that stb pervasively uses ints in its public API for sizes,
 // including sizes of memory buffers. This is now part of the API and thus
 // hard to change without causing breakage. As a result, the various image
 // loaders all have certain limits on image size; these differ somewhat
 // by format but generally boil down to either just under 2GB or just under
-// 1GB. When the decoded image would be larger than this, stb_image decoding
+// 1GB. When the decoded image would be larger than this, stb decoding
 // will fail.
 //
-// Additionally, stb_image will reject image files that have any of their
+// Additionally, stb will reject image files that have any of their
 // dimensions set to a larger value than the configurable STBI_MAX_DIMENSIONS,
 // which defaults to 2**24 = 16777216 pixels. Due to the above memory limit,
 // the only way to have an image with such dimensions load correctly
@@ -278,7 +278,7 @@ RECENT REVISION HISTORY:
 //
 // HDR image support   (disable by defining STBI_NO_HDR)
 //
-// stb_image supports loading HDR images in general, and currently the Radiance
+// stb supports loading HDR images in general, and currently the Radiance
 // .HDR file format specifically. You can still load any file through the existing
 // interface; if you attempt to load an HDR file, it will be automatically remapped
 // to LDR, assuming gamma 2.2 and an arbitrary scale factor defaulting to 1;
@@ -358,11 +358,11 @@ RECENT REVISION HISTORY:
 //   - If you use STBI_NO_PNG (or _ONLY_ without PNG), and you still
 //     want the zlib decoder to be available, #define STBI_SUPPORT_ZLIB
 //
-//  - If you define STBI_MAX_DIMENSIONS, stb_image will reject images greater
+//  - If you define STBI_MAX_DIMENSIONS, stb will reject images greater
 //    than that size (in either width or height) without further processing.
 //    This is to let programs in the wild set an upper bound to prevent
 //    denial-of-service attacks on untrusted data, as one could generate a
-//    valid image of gigantic dimensions and force stb_image to allocate a
+//    valid image of gigantic dimensions and force stb to allocate a
 //    huge block of memory and spend disproportionate time decoding it. By
 //    default this is set to (1 << 24), which is 16777216, but that's still
 //    very big.
@@ -1016,7 +1016,7 @@ static int stbi__err(const char* str) {
 
 static void* stbi__malloc(size_t size) { return STBI_MALLOC(size); }
 
-// stb_image uses ints pervasively, including for offset calculations.
+// stb uses ints pervasively, including for offset calculations.
 // therefore the largest decoded image size we can support with the
 // current code, even on 64-bit targets, is INT_MAX. this is not a
 // significant limitation for the intended use case.
@@ -7843,7 +7843,7 @@ static stbi_uc* stbi__process_gif_raster(stbi__context* s, stbi__gif* g) {
     }
 }
 
-// this function is designed to support animated gifs, although stb_image doesn't support it
+// this function is designed to support animated gifs, although stb doesn't support it
 // two back is the image from two frames ago, used for a very specific disposal format
 static stbi_uc* stbi__gif_load_next(
     stbi__context* s, stbi__gif* g, int* comp, int req_comp, stbi_uc* two_back
