@@ -23,7 +23,13 @@ jobs:
 
     steps:
     - uses: actions/checkout@v4
-
+    - name: Debug project files
+      run: |
+        pwd
+        ls -la
+        ls -la header/Platform/
+        ls -la external/DearImgui/
+        git submodule status
     - name: Install X11 dependencies
       run: |
         sudo apt-get update
