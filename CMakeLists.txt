@@ -27,12 +27,12 @@ FetchContent_Declare(
 )
 FetchContent_MakeAvailable(glfw)
 
-FetchContent_Declare(
-        assimp
-        GIT_REPOSITORY https://github.com/assimp/assimp.git
-        GIT_TAG v6.0.0
-)
-FetchContent_MakeAvailable(assimp)
+#FetchContent_Declare(
+#        assimp
+#        GIT_REPOSITORY https://github.com/assimp/assimp.git
+#        GIT_TAG v6.0.0
+#)
+#FetchContent_MakeAvailable(assimp)
 
 
 FetchContent_Declare(json
@@ -44,6 +44,7 @@ FetchContent_MakeAvailable(json)
 
 
 set(INCLUDE_DIRECTORIES ./)
+find_package(assimp REQUIRED)
 include_directories(header src External)
 set(IMGUI_DIR "${CMAKE_CURRENT_SOURCE_DIR}/external/DearImgui")
 file(GLOB DearImGui_source CONFIGURE_DEPENDS
