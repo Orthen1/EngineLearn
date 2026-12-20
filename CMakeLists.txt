@@ -45,6 +45,7 @@ FetchContent_MakeAvailable(json)
 
 set(INCLUDE_DIRECTORIES ./)
 find_package(assimp REQUIRED)
+find_package(OpenGL REQUIRED)
 include_directories(header src External)
 set(IMGUI_DIR "${CMAKE_CURRENT_SOURCE_DIR}/external/DearImgui")
 file(GLOB DearImGui_source CONFIGURE_DEPENDS
@@ -83,12 +84,10 @@ add_executable(Engine src/main.cpp
 
 )
 add_compile_definitions(PLATFORM_LINUX)
-
 target_include_directories(DearImGui PUBLIC "${IMGUI_DIR}" "${IMGUI_DIR}/backends")
 
 target_link_libraries(DearImGui PUBLIC
         glfw
-        glm::glm
-        OpenGL
+        OpenGL::GL
 )
-target_link_libraries(Engine PRIVATE OpenGl glfw glm::glm assimp::assimp DearImGui nlohmann_json::nlohmann_json)
+target_link_libraries(Engine PRIVATE glfw glm::glm assimp::assimp DearImGui nlohmann_json::nlohmann_json OpenGL::GL)
