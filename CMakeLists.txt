@@ -88,6 +88,6 @@ target_include_directories(DearImGui PUBLIC "${IMGUI_DIR}" "${IMGUI_DIR}/backend
 
 target_link_libraries(DearImGui PUBLIC
         glfw
-        OpenGL
+        OpenGL::GL
 )
 target_link_libraries(Engine PRIVATE OpenGl glfw glm::glm assimp::assimp DearImGui nlohmann_json::nlohmann_json)
