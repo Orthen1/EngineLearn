@@ -90,4 +90,9 @@ target_link_libraries(DearImGui PUBLIC
         glfw
         OpenGL::GL
 )
+target_include_directories(Engine PRIVATE
+        header
+        src
+        External/glad/include
+)
 target_link_libraries(Engine PRIVATE glfw glm::glm assimp::assimp DearImGui nlohmann_json::nlohmann_json OpenGL::GL)
