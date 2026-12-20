@@ -84,7 +84,4 @@ add_executable(Engine src/main.cpp
 add_compile_definitions(PLATFORM_LINUX)
 
 target_include_directories(DearImGui PUBLIC "${IMGUI_DIR}" "${IMGUI_DIR}/backends")
-target_link_libraries(Engine PRIVATE DearImGui)
-target_link_libraries(Engine PRIVATE OpenGL)
-target_link_libraries(Engine PRIVATE glfw glm::glm assimp::assimp)
-target_link_libraries(Engine PRIVATE nlohmann_json::nlohmann_json)
+target_link_libraries(Engine PRIVATE OpenGl glfw glm::glm assimp::assimp DearImGui nlohmann_json::nlohmann_json)
